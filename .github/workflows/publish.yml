@@ -1,0 +1,74 @@
+name: Publish
+
+# Runs when a GitHub release is published (tag it like v1.0.1+26.4).
+# Builds both jars and uploads them to Modrinth and CurseForge.
+#
+# Needs, in Settings > Secrets and variables > Actions:
+#   Secrets:   MODRINTH_TOKEN, CURSEFORGE_TOKEN
+#   Variables: MODRINTH_ID, CURSEFORGE_ID (this mod's store project ids)
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - name: Build both loaders
+        run: ./gradlew build --no-daemon
+
+      - name: Read version
+        id: version
+        run: echo "mod=$(grep -m1 '^version=' gradle.properties | cut -d= -f2)" >> "$GITHUB_OUTPUT"
+
+      - name: Publish Fabric
+        uses: Kir-Antipov/mc-publish@v3.3
+        with:
+          modrinth-id: ${{ vars.MODRINTH_ID }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          curseforge-id: ${{ vars.CURSEFORGE_ID }}
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          files: fabric/build/libs/!(*-sources|*-javadoc).jar
+          name: "Dragon Mounts: Legacy Reborn ${{ steps.version.outputs.mod }} (Fabric)"
+          version: ${{ steps.version.outputs.mod }}+26.4-fabric
+          version-type: release
+          changelog-file: CHANGELOG.md
+          loaders: fabric quilt
+          game-versions: |
+            26.4
+            26.4.1
+          dependencies: |
+            fabric-api(required)
+          java: 25
+
+      - name: Publish NeoForge
+        uses: Kir-Antipov/mc-publish@v3.3
+        with:
+          modrinth-id: ${{ vars.MODRINTH_ID }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          curseforge-id: ${{ vars.CURSEFORGE_ID }}
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          files: neoforge/build/libs/!(*-sources|*-javadoc).jar
+          name: "Dragon Mounts: Legacy Reborn ${{ steps.version.outputs.mod }} (NeoForge)"
+          version: ${{ steps.version.outputs.mod }}+26.4-neoforge
+          version-type: release
+          changelog-file: CHANGELOG.md
+          loaders: neoforge
+          game-versions: |
+            26.4
+            26.4.1
+          java: 25

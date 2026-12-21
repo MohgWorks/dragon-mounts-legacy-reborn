@@ -1,0 +1,159 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:component",
+    "component": "dragonmounts:dragon_breed",
+    "cases": [
+      {
+        "when": "dragonmounts:aether",
+        "model": {
+          "type": "minecraft:model",
+          "model": "dragonmounts:item/spawn_egg",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -9336151
+            },
+            {
+              "type": "minecraft:constant",
+              "value": -1644826
+            }
+          ]
+        }
+      },
+      {
+        "when": "dragonmounts:end",
+        "model": {
+          "type": "minecraft:model",
+          "model": "dragonmounts:item/spawn_egg",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -15329770
+            },
+            {
+              "type": "minecraft:constant",
+              "value": -39960
+            }
+          ]
+        }
+      },
+      {
+        "when": "dragonmounts:fire",
+        "model": {
+          "type": "minecraft:model",
+          "model": "dragonmounts:item/spawn_egg",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -7265280
+            },
+            {
+              "type": "minecraft:constant",
+              "value": -26599
+            }
+          ]
+        }
+      },
+      {
+        "when": "dragonmounts:forest",
+        "model": {
+          "type": "minecraft:model",
+          "model": "dragonmounts:item/spawn_egg",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -16430592
+            },
+            {
+              "type": "minecraft:constant",
+              "value": -16083456
+            }
+          ]
+        }
+      },
+      {
+        "when": "dragonmounts:ghost",
+        "model": {
+          "type": "minecraft:model",
+          "model": "dragonmounts:item/spawn_egg",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -3881788
+            },
+            {
+              "type": "minecraft:constant",
+              "value": -3999489
+            }
+          ]
+        }
+      },
+      {
+        "when": "dragonmounts:ice",
+        "model": {
+          "type": "minecraft:model",
+          "model": "dragonmounts:item/spawn_egg",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -1
+            },
+            {
+              "type": "minecraft:constant",
+              "value": -16719361
+            }
+          ]
+        }
+      },
+      {
+        "when": "dragonmounts:nether",
+        "model": {
+          "type": "minecraft:model",
+          "model": "dragonmounts:item/spawn_egg",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -7265280
+            },
+            {
+              "type": "minecraft:constant",
+              "value": -13759744
+            }
+          ]
+        }
+      },
+      {
+        "when": "dragonmounts:water",
+        "model": {
+          "type": "minecraft:model",
+          "model": "dragonmounts:item/spawn_egg",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -16751873
+            },
+            {
+              "type": "minecraft:constant",
+              "value": -10905089
+            }
+          ]
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "dragonmounts:item/spawn_egg",
+      "tints": [
+        {
+          "type": "minecraft:constant",
+          "value": -15329770
+        },
+        {
+          "type": "minecraft:constant",
+          "value": -39960
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "values": [
+    "minecraft:sunflower",
+    "minecraft:lilac",
+    "minecraft:rose_bush",
+    "minecraft:peony",
+    "#minecraft:crops",
+    "#minecraft:saplings",
+    "minecraft:tall_grass",
+    "minecraft:short_grass",
+    "minecraft:sweet_berry_bush",
+    "minecraft:sugar_cane",
+    "minecraft:big_dripleaf_stem",
+    "minecraft:big_dripleaf",
+    "minecraft:fern",
+    "minecraft:large_fern",
+    "minecraft:pitcher_plant"
+  ]
+}

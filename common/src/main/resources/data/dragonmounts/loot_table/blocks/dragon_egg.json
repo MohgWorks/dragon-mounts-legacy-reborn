@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": [
+            {
+              "type": "minecraft:copy_components",
+              "include": [
+                "dragonmounts:dragon_breed",
+                "minecraft:custom_name"
+              ],
+              "source": "block_entity"
+            },
+            {
+              "type": "minecraft:copy_state",
+              "block": "dragonmounts:dragon_egg",
+              "properties": [
+                "hatch_stage"
+              ]
+            }
+          ],
+          "name": "dragonmounts:dragon_egg"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "dragonmounts:blocks/dragon_egg"
+}
