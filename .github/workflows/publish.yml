@@ -36,10 +36,11 @@ jobs:
       - name: Publish Fabric
         uses: Kir-Antipov/mc-publish@v3.3
         with:
-          modrinth-id: ${{ vars.MODRINTH_ID }}
+          modrinth-id: ${{ vars.MODRINTH_ID || 'z0c0bLqX' }}
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
           curseforge-id: ${{ vars.CURSEFORGE_ID }}
           curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          curseforge-fail-mode: warn
           github-token: ${{ secrets.GITHUB_TOKEN }}
           files: fabric/build/libs/!(*-sources|*-javadoc).jar
           name: "Dragon Mounts: Legacy Reborn ${{ steps.version.outputs.mod }} (Fabric)"
@@ -57,10 +58,11 @@ jobs:
       - name: Publish NeoForge
         uses: Kir-Antipov/mc-publish@v3.3
         with:
-          modrinth-id: ${{ vars.MODRINTH_ID }}
+          modrinth-id: ${{ vars.MODRINTH_ID || 'z0c0bLqX' }}
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
           curseforge-id: ${{ vars.CURSEFORGE_ID }}
           curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          curseforge-fail-mode: warn
           github-token: ${{ secrets.GITHUB_TOKEN }}
           files: neoforge/build/libs/!(*-sources|*-javadoc).jar
           name: "Dragon Mounts: Legacy Reborn ${{ steps.version.outputs.mod }} (NeoForge)"
